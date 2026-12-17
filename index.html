@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Built for Freedom 自由女神 3D 英語</title>
+<meta name="description" content="走進 3D 自由島，用英語認識自由女神：六站導覽、課文朗讀、單字、句型、口說與測驗。手機、平板、電腦都能用，可安裝並離線使用。">
+<meta name="theme-color" content="#0b2a3c">
+<meta property="og:title" content="Built for Freedom 自由女神 3D 英語">
+<meta property="og:description" content="走進 3D 自由島，用英語認識自由女神。">
+<meta property="og:type" content="website">
+
+<!-- PWA -->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="自由女神英語">
+
+<link rel="stylesheet" href="./css/style.css">
+<link rel="modulepreload" href="./vendor/three/three.bundle.min.js">
+<link rel="modulepreload" href="./js/scene.js">
+<link rel="modulepreload" href="./js/data.js">
+<link rel="modulepreload" href="./js/pwa.js">
+</head>
+<body class="intro">
+<main id="stage">
+  <canvas id="gl" aria-label="自由島 3D 場景：單指旋轉，雙指縮放"></canvas>
+  <div id="spots"></div>
+  <div id="top"><button class="glass" id="prog" aria-label="學習成果"></button><div><button class="glass sq" id="homeB" aria-label="回到全景"></button><button class="glass sq" id="sceneB" aria-label="場景與設定"></button></div></div>
+  <section id="peek" class="glass" aria-live="polite"></section>
+  <nav id="dock" aria-label="導覽"><div id="nav" class="glass"><button id="prev" aria-label="上一站"></button><button id="chip"></button><button id="next" aria-label="下一站"></button></div><button id="menuB" aria-label="教材選單"></button></nav>
+  <section id="sheet" role="dialog" aria-labelledby="sh"><div id="grab"><div><h2 id="sh" tabindex="-1"></h2><button class="x" id="sizeB" aria-label="展開或縮小"></button><button class="x" id="closeB" aria-label="關閉教材"></button></div></div><div id="body"></div></section>
+  <section id="intro"><div><h1>Built for Freedom</h1><p>登上自由島，跟著導覽員 Mia 走六站，讀懂自由女神。</p></div><div><button class="b g w" id="go">開始導覽</button><button class="b w" id="free">自己逛逛</button><button id="install" hidden>安裝到這台裝置</button></div></section>
+  <div id="toast" role="status"></div>
+</main>
+<noscript><p style="position:fixed;inset:auto 0 0;z-index:99;padding:16px;background:#fff">請開啟 JavaScript 才能使用本教材。</p></noscript>
+<script>
+// 直接點兩下開啟檔案時，瀏覽器會擋下模組，先告訴使用者原因
+if (location.protocol === 'file:') document.querySelector('#intro p').textContent = '請把專案放到 GitHub Pages，或用本機伺服器開啟。直接點兩下 index.html 無法執行，做法見 README.md。';
+</script>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
